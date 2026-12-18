@@ -29,7 +29,7 @@ spec:
           valueFrom:
             secretKeyRef:
               name: mongodb-secret
-              key: mongo-root-username
+              key: mongo-root-password
 ---
 apiVersion: v1
 kind: Service
@@ -40,5 +40,6 @@ spec:
     app: mongodb
   ports:
     - protocol: TCP
-      port: 1700
+      port: 27017
       targetPort: 27017
+  type: ClusterIP
